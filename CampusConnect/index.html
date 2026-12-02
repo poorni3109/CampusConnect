@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CampusConnect student placement preparation portal">
+  <title>CampusConnect | Student Career Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <section id="auth-view" class="auth-view">
+    <div class="auth-art">
+      <div class="brand brand-light"><span class="brand-mark">C</span> CampusConnect</div>
+      <div class="auth-art-copy">
+        <span class="eyebrow">YOUR CAREER. YOUR JOURNEY.</span>
+        <h1>Make your next<br>move count.</h1>
+        <p>One focused space to prepare, apply, track and grow.</p>
+        <div class="art-pills"><span>Track applications</span><span>Build consistency</span><span>See your progress</span></div>
+      </div>
+      <div class="auth-orb orb-one"></div><div class="auth-orb orb-two"></div>
+    </div>
+    <div class="auth-panel">
+      <div class="auth-box">
+        <div class="brand brand-dark"><span class="brand-mark">C</span> CampusConnect</div>
+        <div class="auth-heading"><span class="eyebrow">STUDENT CAREER HUB</span><h2 id="auth-title">Welcome back</h2><p id="auth-subtitle">Log in to continue your placement journey.</p></div>
+        <form id="login-form" class="auth-form">
+          <label>Email address<input id="login-email" type="email" placeholder="you@example.com" required></label>
+          <label>Password<input id="login-password" type="password" placeholder="Enter your password" required></label>
+          <button class="btn btn-primary btn-wide" type="submit">Log in <span>→</span></button>
+          <p class="form-message" id="login-message"></p>
+        </form>
+        <form id="signup-form" class="auth-form hidden">
+          <label>Full name<input id="signup-name" type="text" placeholder="Your name" required></label>
+          <label>Email address<input id="signup-email" type="email" placeholder="you@example.com" required></label>
+          <label>Password<input id="signup-password" type="password" minlength="6" placeholder="At least 6 characters" required></label>
+          <button class="btn btn-primary btn-wide" type="submit">Create account <span>→</span></button>
+          <p class="form-message" id="signup-message"></p>
+        </form>
+        <p class="auth-switch"><span id="auth-switch-text">New to CampusConnect?</span> <button id="auth-switch" type="button">Create an account</button></p>
+        <p class="demo-note">Demo project: use a test password, not a personal password.</p>
+      </div>
+    </div>
+  </section>
+
+  <div id="app-view" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand brand-light sidebar-brand" href="#"><span class="brand-mark">C</span> CampusConnect</a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-menu" aria-label="Main navigation">
+        <button class="nav-item active" data-page="dashboard"><span class="nav-icon">⌂</span> Overview</button>
+        <button class="nav-item" data-page="opportunities"><span class="nav-icon">⌕</span> Opportunities</button>
+        <button class="nav-item" data-page="applications"><span class="nav-icon">▤</span> Applications</button>
+        <div class="nav-divider"></div>
+        <div class="workspace-label">PREPARATION</div>
+        <button class="nav-item" data-page="aptitude"><span class="nav-icon">◷</span> Aptitude topics</button>
+        <button class="nav-item" data-page="coding"><span class="nav-icon">⌘</span> Coding practice</button>
+        <button class="nav-item" data-page="deadlines"><span class="nav-icon">▦</span> Deadlines</button>
+        <div class="nav-divider"></div>
+        <button class="nav-item" data-page="analytics"><span class="nav-icon">▥</span> Analytics</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-tip"><span class="tip-icon">✦</span><strong>Small steps add up.</strong><p>Consistency beats last-minute preparation.</p></div>
+        <button id="logout-btn" class="logout-btn">↪ <span>Log out</span></button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button id="mobile-menu" class="icon-button mobile-only" aria-label="Toggle menu">☰</button>
+        <div><p class="topbar-kicker">STUDENT CAREER HUB</p><p class="topbar-date" id="today-label"></p></div>
+        <div class="topbar-user"><div class="avatar" id="user-avatar">S</div><div><strong id="topbar-name">Student</strong><small>Candidate</small></div></div>
+      </header>
+
+      <div class="page-wrap">
+        <section class="page active" id="page-dashboard">
+          <div class="page-heading"><div><span class="eyebrow">YOUR OVERVIEW</span><h1>Good to see you, <span id="welcome-name">there</span> <span class="wave">✦</span></h1><p>Here’s how your placement preparation is shaping up.</p></div><button class="btn btn-primary" data-go="opportunities">Explore opportunities <span>→</span></button></div>
+          <div class="stat-grid">
+            <article class="stat-card"><div class="stat-top"><span>Applications</span><span class="stat-icon purple">▤</span></div><strong id="stat-applications">0</strong><small>Jobs you're tracking</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Interviews</span><span class="stat-icon green">✧</span></div><strong id="stat-interviews">0</strong><small>Interview-stage applications</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Problems solved</span><span class="stat-icon orange">⌘</span></div><strong id="stat-problems">0</strong><small>Coding practice completed</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Topics completed</span><span class="stat-icon blue">◷</span></div><strong id="stat-topics">0%</strong><small>Aptitude + DSA checklist</small></article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="panel"><div class="panel-heading"><div><h3>Application pipeline</h3><p>Where your applications stand</p></div><button class="text-button" data-go="analytics">View analytics →</button></div><div class="chart-box"><canvas id="dashboard-status-chart"></canvas></div></article>
+            <article class="panel"><div class="panel-heading"><div><h3>Preparation snapshot</h3><p>Your topic completion</p></div></div><div class="chart-box chart-small"><canvas id="dashboard-progress-chart"></canvas></div><div id="dashboard-progress-legend" class="mini-legend"></div></article>
+            <article class="panel upcoming-panel"><div class="panel-heading"><div><h3>Next deadlines</h3><p>Don't miss an opportunity</p></div><button class="text-button" data-go="deadlines">See all →</button></div><div id="dashboard-deadlines" class="compact-list"></div></article>
+            <article class="panel"><div class="panel-heading"><div><h3>Recent activity</h3><p>Your latest updates</p></div></div><div id="recent-activity" class="compact-list"></div></article>
+          </div>
+        </section>
+
+        <section class="page" id="page-opportunities">
+          <div class="page-heading"><div><span class="eyebrow">FIND YOUR NEXT STEP</span><h1>Opportunities</h1><p>Save internships and jobs you want to apply for.</p></div></div>
+          <article class="panel form-panel"><div class="panel-heading"><div><h3>Add an opportunity</h3><p>Keep useful role details in one place.</p></div></div>
+            <form id="job-form" class="form-grid">
+              <label>Company<input id="job-company" required placeholder="e.g. Amazon"></label>
+              <label>Role<input id="job-role" required placeholder="e.g. SDE Intern"></label>
+              <label>Location<input id="job-location" placeholder="e.g. Hyderabad / Remote"></label>
+              <label>Application deadline<input id="job-deadline" type="date"></label>
+              <label class="span-two">Application link<input id="job-link" type="url" placeholder="https://..."></label>
+              <div class="form-actions"><button class="btn btn-primary" type="submit">＋ Save opportunity</button></div>
+            </form>
+          </article>
+          <div class="section-toolbar"><div><h3>Saved opportunities</h3><p id="job-count">0 opportunities</p></div><input class="search-field" id="job-search" placeholder="Search company or role..."></div>
+          <div id="jobs-list" class="card-list"></div>
+        </section>
+
+        <section class="page" id="page-applications">
+          <div class="page-heading"><div><span class="eyebrow">KEEP MOVING FORWARD</span><h1>My applications</h1><p>Update each stage as you move through the process.</p></div></div>
+          <div class="toolbar-row"><input class="search-field" id="application-search" placeholder="Search applications..."><select class="select-field" id="application-filter"><option value="All">All statuses</option><option>Applied</option><option>Online Assessment</option><option>Shortlisted</option><option>Interview</option><option>Selected</option><option>Rejected</option></select></div>
+          <div id="applications-list" class="card-list"></div>
+        </section>
+
+        <section class="page" id="page-aptitude">
+          <div class="page-heading"><div><span class="eyebrow">BUILD YOUR FOUNDATION</span><h1>Aptitude topics</h1><p>Tick off topics as you complete your practice.</p></div></div>
+          <div class="progress-banner"><div><span class="eyebrow">YOUR PROGRESS</span><h2 id="aptitude-progress-label">0 of 0 topics completed</h2></div><div class="progress-track"><div id="aptitude-progress-bar" class="progress-fill"></div></div><strong id="aptitude-progress-percent">0%</strong></div>
+          <div class="topic-columns" id="aptitude-topic-groups"></div>
+          <article class="panel custom-topic-panel"><h3>Add your own topic</h3><form id="aptitude-custom-form" class="inline-form"><input id="custom-aptitude-topic" required placeholder="e.g. Permutations and combinations"><button class="btn btn-primary" type="submit">Add topic</button></form></article>
+        </section>
+
+        <section class="page" id="page-coding">
+          <div class="page-heading"><div><span class="eyebrow">PRACTICE WITH PURPOSE</span><h1>Coding practice</h1><p>Track DSA topics and record problems you solve.</p></div></div>
+          <div class="progress-banner"><div><span class="eyebrow">DSA ROADMAP</span><h2 id="coding-progress-label">0 of 0 topics completed</h2></div><div class="progress-track"><div id="coding-progress-bar" class="progress-fill"></div></div><strong id="coding-progress-percent">0%</strong></div>
+          <div class="section-toolbar"><div><h3>DSA topic checklist</h3><p>Mark a topic when you've studied and practised it.</p></div><span class="soft-tag">Core interview preparation</span></div>
+          <div id="coding-topic-groups" class="topic-columns"></div>
+          <article class="panel form-panel"><div class="panel-heading"><div><h3>Log a solved problem</h3><p>Keep a record of your hands-on practice.</p></div></div><form id="problem-form" class="form-grid">
+            <label>Problem name<input id="problem-name" required placeholder="e.g. Two Sum"></label>
+            <label>Topic<select id="problem-topic"><option>Arrays</option><option>Strings</option><option>Hashing</option><option>Two Pointers</option><option>Sliding Window</option><option>Binary Search</option><option>Linked Lists</option><option>Stacks & Queues</option><option>Trees</option><option>Graphs</option><option>Dynamic Programming</option><option>Other</option></select></label>
+            <label>Difficulty<select id="problem-difficulty"><option>Easy</option><option>Medium</option><option>Hard</option></select></label>
+            <label>Platform<select id="problem-platform"><option>LeetCode</option><option>GeeksforGeeks</option><option>HackerRank</option><option>Other</option></select></label>
+            <div class="form-actions"><button class="btn btn-primary" type="submit">＋ Add solved problem</button></div>
+          </form></article>
+          <div class="section-toolbar"><div><h3>Solved problems</h3><p id="problem-count">0 problems recorded</p></div></div><div id="problems-list" class="card-list"></div>
+        </section>
+
+        <section class="page" id="page-deadlines">
+          <div class="page-heading"><div><span class="eyebrow">STAY ON TRACK</span><h1>Deadlines</h1><p>Upcoming deadlines from your saved opportunities.</p></div></div>
+          <div id="deadlines-list" class="card-list"></div>
+        </section>
+
+        <section class="page" id="page-analytics">
+          <div class="page-heading"><div><span class="eyebrow">MEASURE YOUR MOMENTUM</span><h1>Analytics</h1><p>Use your activity to understand where to focus next.</p></div></div>
+          <div class="analytics-grid">
+            <article class="panel"><div class="panel-heading"><div><h3>Application status</h3><p>Distribution by current stage</p></div></div><div class="chart-box"><canvas id="analytics-status-chart"></canvas></div></article>
+            <article class="panel"><div class="panel-heading"><div><h3>Coding by difficulty</h3><p>Problems you've recorded</p></div></div><div class="chart-box"><canvas id="analytics-difficulty-chart"></canvas></div></article>
+            <article class="panel"><div class="panel-heading"><div><h3>Preparation completion</h3><p>Aptitude and DSA topics</p></div></div><div class="chart-box"><canvas id="analytics-prep-chart"></canvas></div></article>
+            <article class="panel"><div class="panel-heading"><div><h3>Problems solved over time</h3><p>Based on the date you log a problem</p></div></div><div class="chart-box"><canvas id="analytics-trend-chart"></canvas></div></article>
+          </div>
+          <p class="analytics-note">Charts are generated from the data you enter in this browser. Add activity over time to make the trends more meaningful.</p>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
